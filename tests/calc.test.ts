@@ -118,7 +118,7 @@ describe('règles validées le 12/11/2026', () => {
     expect(numAF('2026-10')).toBe('AF-2026-11');
     expect(numAF('2026-12')).toBe('AF-2027-01');
   });
-  it('TVA de la rétro déduite une seule fois, au mois du paiement', async () => {
+  it('TVA de la rétro déduite une seule fois, au mois d\'activité', async () => {
     const { calculMois } = await import('../src/regime');
     const r = { structure: '', adresse: '' };
     const tous: any = {
@@ -130,8 +130,8 @@ describe('règles validées le 12/11/2026', () => {
     const nov = calculMois('2026-11', tous['2026-11'], r, TAUX_2026, tous) as any;
     const dec = calculMois('2026-12', tous['2026-12'], r, TAUX_2026, tous) as any;
     expect(oct.l20Retro).toBe(255);   // AF-2026-11 déduite en octobre
-    expect(nov.l20Retro).toBe(0);     // donc rien en novembre
-    expect(dec.l20Retro).toBe(240);   // rétro de novembre (1 440 TTC) payée en décembre
+    expect(nov.l20Retro).toBe(240);   // rétro de novembre (AF-2026-12) déduite en novembre
+    expect(dec.l20Retro).toBe(200);   // rétro de décembre déduite en décembre
     expect(dec.retroHT).toBe(1000);   // la charge reste celle du mois
   });
   it('provision sociale par défaut = 29 % du bénéfice', () => {

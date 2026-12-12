@@ -24,6 +24,6 @@ export interface Reglages {
   emailPro?: string; telPro?: string;
   factureProchain?: number;    // n° de la prochaine facture (suffixe après AAAAMM-)
   prestations?: Prestation[];  // prestations proposées en un tap
-  deducPaiementDepuis?: string; // YYYY-MM, défaut 2026-11 : TVA de la rétro déduite au mois de paiement
+  deducPaiementDepuis?: string; // YYYY-MM, optionnel (désactivé) : TVA de la rétro déduite au mois de paiement
 }
 export interface Donnees { mois: Record<string, Mois>; reglages: Reglages; paiements?: Paiement[]; factures?: Facture[] }

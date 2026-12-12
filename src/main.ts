@@ -58,7 +58,7 @@ const AIDE = {
     <p>L'URSSAF calcule seule : cotisations 25,6 % + versement libératoire de l'impôt 2,2 % + formation 0,2 %. Le total affiché ici doit correspondre à ce qu'elle te demande. Taux 2026 : à revérifier chaque 1<sup>er</sup> janvier.</p>`,
   ca3: `<p>Où : <b>impots.gouv.fr</b> → Espace professionnel → Déclarer la TVA → CA3 mensuelle (régime réel normal, TVA sur encaissements).</p>
     <p><b>A1</b> : ventes et prestations HT du mois. <b>Ligne 08</b> : la même base HT au taux de 20 %, avec la taxe calculée.</p>
-    <p><b>Ligne 20</b> : TVA déductible « autres biens et services » → la TVA de la rétro <b>payée ce mois-ci</b> (depuis nov. 2026 : la redevance du mois précédent), <b>une seule fois</b>. Novembre 2026 : 0 €, car la TVA de AF-2026-11 (254,96 €) a déjà été déduite en octobre.</p>
+    <p><b>Ligne 20</b> : TVA déductible « autres biens et services » → la TVA de la rétro <b>du mois d'activité</b> (autofacture datée du 1er du mois suivant), <b>une seule fois</b>. Ne jamais redéduire les chèques payés pour la rétro du mois précédent.</p>
     <p>À déposer et payer <b>avant le 16</b> du mois suivant.</p>
     <p><b>TVA nette</b> : ce que tu paies. Si la TVA déductible dépasse la TVA collectée, c'est un crédit : rien à payer ce mois-ci.</p>`,
   retro: `<p>Ce que tu dois à la SCM pour la redevance du mois : le TTC de l'autofacture, ou le net à payer s'il y a une compensation.</p>
@@ -285,12 +285,12 @@ function calculer() {
     ${row(code('08') + 'Taxe', e0(c.tax08), String(c.tax08))}
     ${reel && c.l20Autres ? row(code('20') + 'dont piscine', e0(c.l20Retro)) + row(code('20') + 'dont autres achats', e0(c.l20Autres)) : ''}
     ${row(code('20') + 'TVA déductible', e0(c.l20), String(c.l20))}
-    ${reel && cur >= (data.reglages.deducPaiementDepuis || DEDUC_PAIEMENT_DEPUIS) ? `<div class="msg">Ligne 20 = TVA de la rétro <b>payée ce mois-ci</b>${cur === (data.reglages.deducPaiementDepuis || DEDUC_PAIEMENT_DEPUIS) ? ' : 0 € ce mois, la TVA de AF-2026-11 (254,96 €) a déjà été déduite en octobre' : ` (redevance du mois précédent, ${e2(retroDeductible(cur, x, data.mois, data.reglages))} TTC)`}. À déclarer avant le 16 du mois suivant.</div>` : ''}
+    ${reel ? `<div class="msg">Ligne 20 = TVA de la rétro <b>du mois</b> (${e2(retroDeductible(cur, x, data.mois, data.reglages))} TTC, autofacture ${numAF(cur)}). À déclarer avant le 16 du mois suivant.</div>` : ''}
     ${c.credit ? `<div class="msg warn">⚠ Crédit de TVA de ${e0(-c.tvaNette)} : rien à payer ce mois-ci.</div>` : ''}
     ${msgEcart}</section>
   <section class="card">${hd('3', 'Rétrocession à la SCM')}${aide(AIDE.retro)}
     ${kpi('À payer à la SCM', e2(aPayer))}
-    ${row('dont TVA (déduite au mois du paiement)', e0(Math.round(x.retroTTC / 6)))}
+    ${row('dont TVA (déduite sur la CA3 de ce mois)', e0(Math.round(x.retroTTC / 6)))}
     ${x.compensation ? row('Compensation (matériel)', '− ' + e2(x.compensation.montant)) : ''}
     ${row('Référence', x.refFacture || '—')}
     ${row(`Montant dû (40 % de l'encaissé TTC) · ${numAF(cur)}`, e2(retroDue(x.caTTC)))}

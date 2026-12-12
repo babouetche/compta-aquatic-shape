@@ -26,7 +26,7 @@ Depuis janvier 2026 : **EI au réel** (BNC, déclaration contrôlée, IR). URSSA
 
 ## Règles validées (12/11/2026)
 - Rétrocession SCM = 40 % du CA HT encaissé + TVA = 40 % de l'encaissé TTC. Autofacture `AF-AAAA-MM` numérotée par mois de règlement ; paiement par virement à partir de 2027.
-- TVA de la rétro : déduite une seule fois, ligne 20, sur la CA3 du mois de paiement (à partir de nov. 2026 ; nov. 2026 = 0 car AF-2026-11 a été déduite en octobre). CA3 avant le 16.
+- TVA de la rétro : déduite une seule fois, ligne 20, sur la CA3 du mois d'activité (règle confirmée le 01/12/2026, comme jan.–oct. ; nov. 2026 = 265 € pour AF-2026-12). CA3 avant le 16.
 - Identité (SIRET, APE, n° TVA, adresse) : saisie dans les réglages / le JSON, jamais dans ce dépôt public.
 
 ## Structure

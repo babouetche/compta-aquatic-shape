@@ -7,16 +7,16 @@ export const regimeDe = (k: string, r: Reglages): 'micro' | 'reel' =>
 
 export const optsReel = (r: Reglages) => ({ tauxSocial: r.tauxSocial ?? REEL_DEFAUT.tauxSocial, tauxPAS: r.tauxPAS ?? REEL_DEFAUT.tauxPAS });
 
-/** Mois à partir duquel la TVA de la rétro se déduit au mois de PAIEMENT (rétro de M-1 payée en M). */
-export const DEDUC_PAIEMENT_DEPUIS = '2026-11';
+/** Réglage optionnel : mois à partir duquel la TVA de la rétro se déduirait au mois de PAIEMENT. Désactivé par défaut. */
+export const DEDUC_PAIEMENT_DEPUIS = '9999-12';
 export const moisPrecedent = (k: string) => {
   const [a, m] = k.split('-').map(Number);
   return m === 1 ? `${a - 1}-12` : `${a}-${String(m - 1).padStart(2, '0')}`;
 };
 /**
  * TTC de la rétro dont la TVA va en ligne 20 de la CA3 du mois k (déduite UNE seule fois).
- * Avant nov. 2026 : la rétro du mois (méthode utilisée jan–oct). Novembre 2026 : 0 (la TVA de AF-2026-11,
- * 254,96 €, a déjà été déduite sur la CA3 d'octobre). Ensuite : la rétro du mois précédent, payée en k.
+ * Règle confirmée par Baptiste le 01/12/2026 : la rétro du MOIS D'ACTIVITÉ (facture AF datée du 1er
+ * du mois suivant, payée le mois suivant), comme de janvier à octobre 2026.
  */
 export function retroDeductible(k: string, m: Mois, tous: Record<string, Mois> = {}, r: Reglages = {} as Reglages): number {
   const depuis = r.deducPaiementDepuis || DEDUC_PAIEMENT_DEPUIS;
